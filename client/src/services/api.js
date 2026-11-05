@@ -14,4 +14,14 @@ export const getErrorMessage = (error) => {
   return error?.message || "Something went wrong. Please try again.";
 };
 
+export const getFieldErrors = (error) => {
+  const list = error?.response?.data?.errors;
+  if (!Array.isArray(list)) return {};
+
+  return list.reduce((fieldErrors, { field, message }) => {
+    if (field && !fieldErrors[field]) fieldErrors[field] = message;
+    return fieldErrors;
+  }, {});
+};
+
 export default api;

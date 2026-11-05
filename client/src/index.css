@@ -445,3 +445,135 @@ h1, h2, h3, h4, h5, h6 {
   color: #fff;
   font-weight: 700;
 }
+
+/* Auth pages and forms */
+.fh-auth {
+  padding: 3rem 0 4rem;
+  background: var(--fh-bg);
+}
+
+.fh-auth-card {
+  max-width: 460px;
+}
+
+.fh-password-field {
+  position: relative;
+}
+
+.fh-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  display: inline-flex;
+  padding: 0.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fh-muted);
+  transform: translateY(-50%);
+}
+
+.fh-password-toggle:hover {
+  color: var(--fh-ink);
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fh-role-option {
+  display: block;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--fh-border);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.fh-role-option:hover {
+  border-color: #c7d2fe;
+}
+
+.fh-role-option:has(input:checked) {
+  border-color: var(--fh-primary);
+  background: var(--fh-primary-soft);
+}
+
+.fh-role-option:has(input:focus-visible) {
+  outline: 3px solid rgba(47, 91, 234, 0.45);
+  outline-offset: 2px;
+}
+
+/* Navbar user menu */
+
+.fh-avatar-sm {
+  width: 32px;
+  height: 32px;
+  font-size: 0.8rem;
+}
+
+.fh-user-menu {
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .fh-user-menu {
+    width: auto;
+  }
+}
+
+.fh-user-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-width: 140px;
+  padding: 0.3rem 0.75rem 0.3rem 0.3rem;
+  border: 1px solid var(--fh-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fh-ink);
+  font-weight: 600;
+}
+
+.fh-user-trigger:hover {
+  border-color: #c7d2fe;
+}
+
+.fh-user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1040;
+  min-width: 220px;
+  padding: 0.5rem;
+  border: 1px solid var(--fh-border);
+  border-radius: var(--fh-radius);
+  background: #fff;
+  box-shadow: var(--fh-shadow-md);
+}
+
+.fh-user-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fh-ink);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+}
+
+.fh-user-dropdown-item:hover {
+  background: var(--fh-primary-soft);
+  color: var(--fh-primary);
+}

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import Logo from "../common/Logo.jsx";
+import UserMenu from "./userMenu.jsx";
+import useAuth from "../../hooks/useAuth.js";
 
 const NAV_LINKS = [
   { to: "/projects", label: "Browse Projects" },
@@ -11,6 +13,7 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const { user, loading } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const closeMenu = () => setIsOpen(false);
 
@@ -20,7 +23,7 @@ export default function Navbar() {
         className="container d-flex align-items-center justify-content-between fh-navbar-inner"
         aria-label="Main navigation"
       >
-        <Link to="/" onClick={closeMenu} aria-label="SkillLance home">
+        <Link to="/" onClick={closeMenu} aria-label="FreelanceHub home">
           <Logo />
         </Link>
 
@@ -52,22 +55,27 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* In Phase 3 this block becomes auth-aware (profile menu when logged in) */}
           <div className="fh-nav-actions">
-            <Link
-              to="/login"
-              className="btn btn-outline-primary"
-              onClick={closeMenu}
-            >
-              Log in
-            </Link>
-            <Link
-              to="/register"
-              className="btn btn-primary"
-              onClick={closeMenu}
-            >
-              Sign up
-            </Link>
+            {loading ? null : user ? (
+              <UserMenu onNavigate={closeMenu} />
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="btn btn-outline-primary"
+                  onClick={closeMenu}
+                >
+                  Log in
+                </Link>
+                <Link
+                  to="/register"
+                  className="btn btn-primary"
+                  onClick={closeMenu}
+                >
+                  Sign up
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </nav>
