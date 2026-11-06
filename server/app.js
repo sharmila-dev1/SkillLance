@@ -5,7 +5,9 @@ import morgan from "morgan";
 import cookieParser from "cookie-parser";
 import mongoSanitize from "express-mongo-sanitize";
 import { env } from "./config/env.js";
-import authRoutes from "./routes/authRoutes.js";
+import authRoutes from './routes/authRoutes.js'
+import projectRoutes from './routes/projectRoutes.js'
+import statsRoutes from "./routes/statsRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 const app = express();
@@ -25,6 +27,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/projects", projectRoutes);
+app.use("/api/stats", statsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
