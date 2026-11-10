@@ -6,3 +6,13 @@ export const getFeaturedProjects = async () => {
   });
   return response.data;
 };
+
+export const getProjects = async (params) => {
+  const response = await api.get("/projects", { params });
+  return response.data;
+};
+
+export const getProjectById = async (id) => {
+  const response = await api.get(`/projects/${encodeURIComponent(id)}`);
+  return response.data;
+};

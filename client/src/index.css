@@ -577,3 +577,53 @@ fieldset {
   background: var(--fh-primary-soft);
   color: var(--fh-primary);
 }
+
+/* Browse pages, details pages and pagination */
+.fh-page-header {
+  padding: 2.5rem 0;
+  background: var(--fh-bg);
+  border-bottom: 1px solid var(--fh-border);
+}
+
+.fh-scroll-target {
+  scroll-margin-top: 90px;
+}
+
+.fh-avatar-lg {
+  width: 96px;
+  height: 96px;
+  font-size: 1.75rem;
+}
+
+/* Keeps line breaks the user typed, and wraps very long words */
+.fh-prewrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Label / value list used in the details sidebars */
+.fh-facts {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.fh-facts dt {
+  color: var(--fh-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.fh-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Pagination in brand colors */
+.pagination {
+  --bs-pagination-color: var(--fh-primary);
+  --bs-pagination-hover-color: var(--fh-primary-dark);
+  --bs-pagination-focus-color: var(--fh-primary-dark);
+  --bs-pagination-active-bg: var(--fh-primary);
+  --bs-pagination-active-border-color: var(--fh-primary);
+  --bs-pagination-border-radius: 8px;
+}

@@ -6,3 +6,15 @@ export const getTopFreelancers = async () => {
   });
   return response.data;
 };
+
+export const getFreelancers = async (params) => {
+  const response = await api.get("/users/freelancers", { params });
+  return response.data;
+};
+
+export const getFreelancerById = async (id) => {
+  const response = await api.get(
+    `/users/freelancers/${encodeURIComponent(id)}`,
+  );
+  return response.data;
+};

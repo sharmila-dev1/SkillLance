@@ -1,18 +1,20 @@
 import { useCallback, useEffect, useState } from "react";
 import { getErrorMessage } from "../services/api.js";
 
-export default function useFetch(fetcher) {
+export default function useFetch(fetcher, params) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
 
+  const paramsKey = JSON.stringify(params ?? null);
+
   useEffect(() => {
-    let ignore = false;
+    let ignore = false; // ignore results from outdated requests
     setLoading(true);
     setError("");
 
-    fetcher()
+    fetcher(JSON.parse(paramsKey) ?? undefined)
       .then((result) => {
         if (!ignore) setData(result);
       })
@@ -26,7 +28,7 @@ export default function useFetch(fetcher) {
     return () => {
       ignore = true;
     };
-  }, [fetcher, reloadKey]);
+  }, [fetcher, paramsKey, reloadKey]);
 
   const refetch = useCallback(() => setReloadKey((key) => key + 1), []);
 

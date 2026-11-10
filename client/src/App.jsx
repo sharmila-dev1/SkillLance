@@ -5,12 +5,16 @@ import ScrollToTop from "./components/common/ScrollToTop.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import GuestRoute from "./routes/GuestRoute.jsx";
 import HomePage from "./pages/public/HomePage.jsx";
+import ProjectsPage from "./pages/public/ProjectsPage.jsx";
+import ProjectDetailsPage from "./pages/public/ProjectDetailsPage.jsx";
+import FreelancersPage from "./pages/public/FreelancersPage.jsx";
+import FreelancerProfilePage from "./pages/public/FreelancerProfilePage.jsx";
 import LoginPage from "./pages/public/LoginPage.jsx";
 import RegisterPage from "./pages/public/RegisterPage.jsx";
 import ComingSoon from "./pages/public/ComingSoon.jsx";
-import NotFoundPage from "./pages/public/NotFoundPage.jsx"
+import NotFoundPage from "./pages/public/NotFoundPage.jsx";
 import ClientDashboardPage from "./pages/client/ClientDashboardPage.jsx";
-import FreelancerDashboardPage from './pages/freelancer/FreelancerDashboardPage.jsx'
+import FreelancerDashboardPage from "./pages/freelancer/FreelancerDashboardPage.jsx";
 
 export default function App() {
   return (
@@ -21,24 +25,10 @@ export default function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route
-            path="/projects"
-            element={<ComingSoon title="Browse Projects" phase="Phase 5" />}
-          />
-          <Route
-            path="/projects/:id"
-            element={<ComingSoon title="Project Details" phase="Phase 5" />}
-          />
-          <Route
-            path="/freelancers"
-            element={
-              <ComingSoon title="Freelancer Directory" phase="Phase 5" />
-            }
-          />
-          <Route
-            path="/freelancers/:id"
-            element={<ComingSoon title="Freelancer Profile" phase="Phase 5" />}
-          />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:id" element={<ProjectDetailsPage />} />
+          <Route path="/freelancers" element={<FreelancersPage />} />
+          <Route path="/freelancers/:id" element={<FreelancerProfilePage />} />
           <Route
             path="/about"
             element={<ComingSoon title="About FreelanceHub" phase="Phase 10" />}

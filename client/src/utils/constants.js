@@ -19,3 +19,29 @@ export const ROLE_OPTIONS = [
     description: "Find projects and send proposals.",
   },
 ];
+
+export const EXPERIENCE_OPTIONS = [
+  { value: "entry", label: "Entry level" },
+  { value: "intermediate", label: "Intermediate" },
+  { value: "expert", label: "Expert" },
+];
+
+export const EXPERIENCE_LABELS = Object.fromEntries(
+  EXPERIENCE_OPTIONS.map(({ value, label }) => [value, label]),
+);
+
+export const BUDGET_TYPE_OPTIONS = [
+  { value: "fixed", label: "Fixed price" },
+  { value: "hourly", label: "Hourly rate" },
+];
+
+export const BUDGET_TYPE_LABELS = Object.fromEntries(
+  BUDGET_TYPE_OPTIONS.map(({ value, label }) => [value, label]),
+);
+
+export const PROJECT_STATUS_LABELS = {
+  open: "Open",
+  in_progress: "In progress",
+  completed: "Completed",
+  cancelled: "Cancelled",
+};

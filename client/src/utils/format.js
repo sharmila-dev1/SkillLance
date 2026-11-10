@@ -45,3 +45,8 @@ export function timeAgo(dateString) {
   }
   return "just now";
 }
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+
+export const formatDate = (dateString) =>
+  dateString ? dateFormatter.format(new Date(dateString)) : "";
