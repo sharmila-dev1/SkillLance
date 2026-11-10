@@ -5,7 +5,15 @@ import {
   PROJECT_STATUSES,
 } from "../utils/constants.js";
 import { EXPERIENCE_LEVELS } from "../models/User.js";
-import { mongoIdParam, paginationRules } from "./commonValidators.js";
+import {
+  atLeast,
+  mongoIdParam,
+  optionalChoice,
+  optionalCommaList,
+  optionalNumber,
+  optionalSearch,
+  paginationRules,
+} from "./commonValidators.js";
 
 const field = (name, isUpdate) =>
   isUpdate ? body(name).optional() : body(name);
@@ -95,13 +103,31 @@ export const updateProjectRules = [
 
 export const listProjectsRules = [
   ...paginationRules,
-  query("sort")
-    .optional()
-    .isString()
-    .withMessage("Sort must be newest or oldest")
-    .bail()
-    .isIn(["newest", "oldest"])
-    .withMessage("Sort must be newest or oldest"),
+  optionalSearch("search"),
+  optionalChoice("category", CATEGORIES, "Please choose a valid category"),
+  optionalChoice(
+    "experienceLevel",
+    EXPERIENCE_LEVELS,
+    "Please choose a valid experience level",
+  ),
+  optionalChoice(
+    "budgetType",
+    BUDGET_TYPES,
+    "Budget type must be fixed or hourly",
+  ),
+  optionalNumber("minBudget", "Minimum budget", 1000000),
+  optionalNumber("maxBudget", "Maximum budget", 1000000),
+  atLeast(
+    "maxBudget",
+    "minBudget",
+    "Maximum budget must be at least the minimum budget",
+  ),
+  optionalCommaList("skills", "Skills"),
+  optionalChoice(
+    "sort",
+    ["newest", "oldest", "budget_high", "budget_low"],
+    "Sort must be newest, oldest, budget_high or budget_low",
+  ),
 ];
 
 export const myProjectsRules = [

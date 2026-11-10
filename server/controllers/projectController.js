@@ -4,6 +4,7 @@ import AppError from "../utils/AppError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import pick from "../utils/pick.js";
 import { buildPagination, getPageParams } from "../utils/pagination.js";
+import { buildProjectFilter } from "../services/projectSearchService.js";
 
 const WRITABLE_FIELDS = [
   "title",
@@ -22,6 +23,8 @@ const PUBLIC_CLIENT_FIELDS = "name profileImage location createdAt";
 const SORT_OPTIONS = {
   newest: { createdAt: -1, _id: -1 },
   oldest: { createdAt: 1, _id: 1 },
+  budget_high: { budgetMax: -1, _id: -1 },
+  budget_low: { budgetMin: 1, _id: 1 },
 };
 
 const sanitizeProjectData = (body) => {
@@ -56,10 +59,11 @@ export const createProject = asyncHandler(async (req, res) => {
   });
 });
 
+// GET /api/projects
 export const listProjects = asyncHandler(async (req, res) => {
   const { page, limit, skip } = getPageParams(req.query);
   const sort = SORT_OPTIONS[req.query.sort] ?? SORT_OPTIONS.newest;
-  const filter = { status: "open" };
+  const filter = buildProjectFilter(req.query);
 
   const [projects, total] = await Promise.all([
     Project.find(filter)

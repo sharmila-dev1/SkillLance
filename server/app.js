@@ -5,9 +5,10 @@ import morgan from "morgan";
 import cookieParser from "cookie-parser";
 import mongoSanitize from "express-mongo-sanitize";
 import { env } from "./config/env.js";
-import authRoutes from './routes/authRoutes.js'
-import projectRoutes from './routes/projectRoutes.js'
+import authRoutes from "./routes/authRoutes.js";
+import projectRoutes from "./routes/projectRoutes.js";
 import statsRoutes from "./routes/statsRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 const app = express();
@@ -18,7 +19,7 @@ app.use(helmet()); // secure HTTP headers
 app.use(cors({ origin: env.clientUrls, credentials: true }));
 app.use(express.json({ limit: "10kb" })); // reject huge payloads
 app.use(cookieParser());
-app.use(mongoSanitize()); 
+app.use(mongoSanitize());
 
 if (env.nodeEnv === "development") app.use(morgan("dev"));
 
@@ -28,6 +29,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
+app.use("/api/users", userRoutes);
 app.use("/api/stats", statsRoutes);
 
 app.use(notFound);
