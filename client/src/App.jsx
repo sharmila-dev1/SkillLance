@@ -14,7 +14,10 @@ import RegisterPage from "./pages/public/RegisterPage.jsx";
 import ComingSoon from "./pages/public/ComingSoon.jsx";
 import NotFoundPage from "./pages/public/NotFoundPage.jsx";
 import ClientDashboardPage from "./pages/client/ClientDashboardPage.jsx";
+import MyProjectsPage from "./pages/client/MyProjectsPage.jsx";
+import ReceivedProposalsPage from "./pages/client/ReceivedProposalsPage.jsx";
 import FreelancerDashboardPage from "./pages/freelancer/FreelancerDashboardPage.jsx";
+import MyProposalsPage from "./pages/freelancer/MyProposalsPage.jsx";
 
 export default function App() {
   return (
@@ -31,7 +34,7 @@ export default function App() {
           <Route path="/freelancers/:id" element={<FreelancerProfilePage />} />
           <Route
             path="/about"
-            element={<ComingSoon title="About FreelanceHub" phase="Phase 10" />}
+            element={<ComingSoon title="About SkillLance" phase="Phase 10" />}
           />
           <Route
             path="/contact"
@@ -47,6 +50,11 @@ export default function App() {
           {/* Only for logged-in clients */}
           <Route element={<ProtectedRoute roles={["client"]} />}>
             <Route path="/client/dashboard" element={<ClientDashboardPage />} />
+            <Route path="/client/projects" element={<MyProjectsPage />} />
+            <Route
+              path="/client/projects/:projectId/proposals"
+              element={<ReceivedProposalsPage />}
+            />
           </Route>
 
           {/* Only for logged-in freelancers */}
@@ -55,6 +63,7 @@ export default function App() {
               path="/freelancer/dashboard"
               element={<FreelancerDashboardPage />}
             />
+            <Route path="/freelancer/proposals" element={<MyProposalsPage />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />

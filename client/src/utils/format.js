@@ -50,3 +50,9 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
 
 export const formatDate = (dateString) =>
   dateString ? dateFormatter.format(new Date(dateString)) : "";
+
+export const formatProposalBudget = (amount, budgetType) =>
+  `${formatCurrency(amount)}${budgetType === "hourly" ? "/hr" : ""}`;
+
+export const formatDuration = (days) =>
+  `${days} ${days === 1 ? "day" : "days"}`;

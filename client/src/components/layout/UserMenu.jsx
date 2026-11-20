@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import { FiChevronDown, FiGrid, FiLogOut } from "react-icons/fi";
+import { FiChevronDown, FiFileText, FiGrid, FiLogOut } from "react-icons/fi";
 import useAuth from "../../hooks/useAuth.js";
 import { getErrorMessage } from "../../services/api.js";
 import { getInitials } from "../../utils/format.js";
-import { getDashboardPath } from "../../utils/roles.js";
+import { getDashboardPath, getWorkLink } from "../../utils/roles.js";
 
 export default function UserMenu({ onNavigate }) {
   const { user, logout } = useAuth();
@@ -77,6 +77,13 @@ export default function UserMenu({ onNavigate }) {
             onClick={closeAll}
           >
             <FiGrid aria-hidden="true" /> Dashboard
+          </Link>
+          <Link
+            to={getWorkLink(user.role).to}
+            className="fh-user-dropdown-item"
+            onClick={closeAll}
+          >
+            <FiFileText aria-hidden="true" /> {getWorkLink(user.role).label}
           </Link>
           <button
             type="button"

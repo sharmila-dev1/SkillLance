@@ -45,3 +45,16 @@ export const PROJECT_STATUS_LABELS = {
   completed: "Completed",
   cancelled: "Cancelled",
 };
+
+export const PROPOSAL_STATUS_LABELS = {
+  pending: "Pending",
+  accepted: "Accepted",
+  rejected: "Rejected",
+  withdrawn: "Withdrawn",
+};
+
+const toOptions = (labels) =>
+  Object.entries(labels).map(([value, label]) => ({ value, label }));
+
+export const PROPOSAL_STATUS_OPTIONS = toOptions(PROPOSAL_STATUS_LABELS);
+export const PROJECT_STATUS_OPTIONS = toOptions(PROJECT_STATUS_LABELS);

@@ -2,6 +2,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { FiArrowLeft, FiMapPin } from "react-icons/fi";
 import AsyncContent from "../../components/common/AsyncContent.jsx";
 import EmptyState from "../../components/common/EmptyState.jsx";
+import ProposalPanel from "../../components/proposals/ProposalPanel.jsx";
 import useAuth from "../../hooks/useAuth.js";
 import useFetch from "../../hooks/useFetch.js";
 import { getProjectById } from "../../services/projectService.js";
@@ -11,6 +12,7 @@ import {
   PROJECT_STATUS_LABELS,
 } from "../../utils/constants.js";
 import { formatBudget, formatDate, timeAgo } from "../../utils/format.js";
+
 
 function ProposalCallout({ project, user, authLoading, location }) {
   if (authLoading) return null;
@@ -56,16 +58,10 @@ function ProposalCallout({ project, user, authLoading, location }) {
     );
   }
 
-  // Phase 6 replaces this disabled button with the real proposal form.
   return (
-    <>
-      <button type="button" className="btn btn-primary w-100" disabled>
-        Submit a proposal
-      </button>
-      <p className="small text-muted mt-2 mb-0">
-        Proposal submission is built in Phase 6.
-      </p>
-    </>
+    <a href="#proposal" className="btn btn-primary w-100">
+      Go to proposal section
+    </a>
   );
 }
 
@@ -128,6 +124,10 @@ export default function ProjectDetailsPage() {
                     ))}
                   </div>
                 </article>
+
+                {!authLoading && user?.role === "freelancer" && (
+                  <ProposalPanel project={project} />
+                )}
               </div>
 
               <aside className="col-lg-4">
