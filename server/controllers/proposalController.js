@@ -4,16 +4,13 @@ import AppError from "../utils/AppError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import pick from "../utils/pick.js";
 import { buildPagination, getPageParams } from "../utils/pagination.js";
+import { acceptProposal, rejectProposal } from "../services/hiringService.js";
 
-// The ONLY fields a freelancer may set or edit. "status", "freelancer" and
-// "project" are deliberately missing.
 const WRITABLE_FIELDS = ["coverLetter", "proposedBudget", "estimatedDuration"];
 
-// What a client may see about the freelancer who sent a proposal (no email)
 const PUBLIC_FREELANCER_FIELDS =
   "name profileImage location bio skills hourlyRate experienceLevel averageRating reviewCount createdAt";
 
-// A short project summary for the freelancer's own proposal list
 const PROJECT_SUMMARY_FIELDS =
   "title category status budgetType budgetMin budgetMax client";
 
@@ -22,7 +19,6 @@ const NEWEST_FIRST = { createdAt: -1, _id: -1 };
 const duplicateProposalError = () =>
   new AppError("You have already submitted a proposal for this project", 409);
 
-// Loads a proposal and confirms the logged-in freelancer owns it.
 const findOwnProposal = async (req) => {
   const proposal = await Proposal.findById(req.params.id);
   if (!proposal) throw new AppError("Proposal not found", 404);
@@ -40,8 +36,6 @@ export const createProposal = asyncHandler(async (req, res) => {
     throw new AppError("This project is no longer accepting proposals", 409);
   }
 
-  // Friendly duplicate check. A withdrawn proposal doesn't count, so the
-  // freelancer may apply again. A rejected one does, so they can't spam.
   const existing = await Proposal.findOne({
     project: project._id,
     freelancer: req.user._id,
@@ -50,7 +44,10 @@ export const createProposal = asyncHandler(async (req, res) => {
 
   if (existing) {
     throw existing.status === "rejected"
-      ? new AppError("Your previous proposal for this project was declined", 409)
+      ? new AppError(
+          "Your previous proposal for this project was declined",
+          409,
+        )
       : duplicateProposalError();
   }
 
@@ -62,8 +59,6 @@ export const createProposal = asyncHandler(async (req, res) => {
       freelancer: req.user._id,
     });
   } catch (error) {
-    // Two simultaneous requests can both pass the check above. The unique
-    // index in MongoDB stops the second one, and we report it nicely.
     if (error.code === 11000) throw duplicateProposalError();
     throw error;
   }
@@ -104,9 +99,7 @@ export const getMyProposals = asyncHandler(async (req, res) => {
 
 // GET /api/proposals/project/:projectId  (the project's owner only)
 export const getProjectProposals = asyncHandler(async (req, res) => {
-  const project = await Project.findById(req.params.projectId).select(
-    "client"
-  );
+  const project = await Project.findById(req.params.projectId).select("client");
   if (!project) throw new AppError("Project not found", 404);
   if (!project.client.equals(req.user._id)) {
     throw new AppError("You can only view proposals on your own projects", 403);
@@ -150,12 +143,10 @@ export const updateProposal = asyncHandler(async (req, res) => {
     throw new AppError("No valid fields to update", 400);
   }
 
-  // The status is re-checked INSIDE the update. If the client accepted this
-  // proposal a moment ago, nothing matches and the edit is refused.
   const updated = await Proposal.findOneAndUpdate(
     { _id: proposal._id, status: "pending" },
     updates,
-    { new: true, runValidators: true }
+    { new: true, runValidators: true },
   );
   if (!updated) throw new AppError("Only pending proposals can be edited", 409);
 
@@ -177,7 +168,7 @@ export const withdrawProposal = asyncHandler(async (req, res) => {
   const updated = await Proposal.findOneAndUpdate(
     { _id: proposal._id, status: "pending" },
     { status: "withdrawn" },
-    { new: true }
+    { new: true },
   );
   if (!updated) {
     throw new AppError("Only pending proposals can be withdrawn", 409);
@@ -187,5 +178,29 @@ export const withdrawProposal = asyncHandler(async (req, res) => {
     success: true,
     message: "Proposal withdrawn",
     data: { proposal: updated },
+  });
+});
+
+// PATCH /api/proposals/:id/status  (clients only; ownership checked in the service)
+export const updateProposalStatus = asyncHandler(async (req, res) => {
+  const { status } = req.body;
+
+  if (status === "accepted") {
+    const { proposal, contract } = await acceptProposal(
+      req.params.id,
+      req.user,
+    );
+    return res.json({
+      success: true,
+      message: "Proposal accepted. The freelancer has been hired.",
+      data: { proposal, contract },
+    });
+  }
+
+  const proposal = await rejectProposal(req.params.id, req.user);
+  return res.json({
+    success: true,
+    message: "Proposal declined",
+    data: { proposal },
   });
 });

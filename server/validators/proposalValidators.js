@@ -77,3 +77,13 @@ export const projectProposalsRules = [
   ...paginationRules,
   statusFilter,
 ];
+
+export const proposalStatusRules = [
+  mongoIdParam("id", "proposal id"),
+  body("status")
+    .isString()
+    .withMessage("Status must be accepted or rejected")
+    .bail()
+    .isIn(["accepted", "rejected"])
+    .withMessage("Status must be accepted or rejected"),
+];
