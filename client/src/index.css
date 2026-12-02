@@ -652,3 +652,60 @@ fieldset {
 .fh-modal-body {
   padding: 1.5rem;
 }
+
+/* Contract timeline */
+.fh-timeline {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fh-timeline li {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+/* The circle */
+.fh-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--fh-border);
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* The line to the next step */
+.fh-timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.55rem;
+  bottom: -1.5rem;
+  left: calc(0.625rem - 1px);
+  width: 2px;
+  background: var(--fh-border);
+}
+
+.fh-timeline li[data-state="done"]::before {
+  border-color: var(--fh-success);
+  background: var(--fh-success);
+}
+
+.fh-timeline li[data-state="current"]::before {
+  border-color: var(--fh-primary);
+  box-shadow: 0 0 0 4px var(--fh-primary-soft);
+}
+
+.fh-timeline li[data-state="cancelled"]::before {
+  border-color: #dc3545;
+  background: #dc3545;
+}
+
+.fh-timeline li[data-state="upcoming"] {
+  color: var(--fh-muted);
+}

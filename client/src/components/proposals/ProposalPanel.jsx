@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import AsyncContent from "../common/AsyncContent.jsx";
 import ConfirmModal from "../common/ConfirmModal.jsx";
@@ -128,6 +129,15 @@ export default function ProposalPanel({ project }) {
                 <p className="small text-muted">
                   {STATUS_NOTES[current.status]}
                 </p>
+
+                {current.status === "accepted" && (
+                  <Link
+                    to="/freelancer/contracts"
+                    className="btn btn-primary mb-2"
+                  >
+                    View your active projects
+                  </Link>
+                )}
 
                 {canEdit && (
                   <div className="d-flex flex-wrap gap-2">

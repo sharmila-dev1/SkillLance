@@ -1,5 +1,11 @@
-export default function StatusFilter({ label, options, value, onChange }) {
-  const items = [{ value: "", label: "All" }, ...options];
+export default function StatusFilter({
+  label,
+  options,
+  value,
+  onChange,
+  showAll = true,
+}) {
+  const items = showAll ? [{ value: "", label: "All" }, ...options] : options;
 
   return (
     <div

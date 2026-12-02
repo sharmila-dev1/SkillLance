@@ -58,3 +58,12 @@ const toOptions = (labels) =>
 
 export const PROPOSAL_STATUS_OPTIONS = toOptions(PROPOSAL_STATUS_LABELS);
 export const PROJECT_STATUS_OPTIONS = toOptions(PROJECT_STATUS_LABELS);
+
+export const CONTRACT_STATUS_LABELS = {
+  active: "Active",
+  delivered: "Delivered",
+  completed: "Completed",
+  cancelled: "Cancelled",
+};
+
+export const CONTRACT_STATUS_OPTIONS = toOptions(CONTRACT_STATUS_LABELS);

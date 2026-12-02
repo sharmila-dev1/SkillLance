@@ -32,3 +32,11 @@ export const withdrawProposal = async (id) => {
   );
   return response.data;
 };
+
+export const updateProposalStatus = async (id, status) => {
+  const response = await api.patch(
+    `/proposals/${encodeURIComponent(id)}/status`,
+    { status },
+  );
+  return response.data;
+};

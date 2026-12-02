@@ -5,7 +5,7 @@ import { FiChevronDown, FiFileText, FiGrid, FiLogOut } from "react-icons/fi";
 import useAuth from "../../hooks/useAuth.js";
 import { getErrorMessage } from "../../services/api.js";
 import { getInitials } from "../../utils/format.js";
-import { getDashboardPath, getWorkLink } from "../../utils/roles.js";
+import { getDashboardPath, getWorkLinks } from "../../utils/roles.js";
 
 export default function UserMenu({ onNavigate }) {
   const { user, logout } = useAuth();
@@ -78,13 +78,16 @@ export default function UserMenu({ onNavigate }) {
           >
             <FiGrid aria-hidden="true" /> Dashboard
           </Link>
-          <Link
-            to={getWorkLink(user.role).to}
-            className="fh-user-dropdown-item"
-            onClick={closeAll}
-          >
-            <FiFileText aria-hidden="true" /> {getWorkLink(user.role).label}
-          </Link>
+          {getWorkLinks(user.role).map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="fh-user-dropdown-item"
+              onClick={closeAll}
+            >
+              <FiFileText aria-hidden="true" /> {link.label}
+            </Link>
+          ))}
           <button
             type="button"
             className="fh-user-dropdown-item"

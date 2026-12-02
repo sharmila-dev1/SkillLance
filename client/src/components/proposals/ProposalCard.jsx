@@ -83,9 +83,10 @@ function FreelancerProposal({ proposal, onWithdraw }) {
   );
 }
 
-function ClientProposal({ proposal, budgetType }) {
+function ClientProposal({ proposal, budgetType, onAccept, onReject }) {
   const freelancer = proposal.freelancer;
   const skills = freelancer?.skills ?? [];
+  const canRespond = proposal.status === "pending" && onAccept && onReject;
 
   return (
     <article className="fh-card p-4">
@@ -140,6 +141,25 @@ function ClientProposal({ proposal, budgetType }) {
           ))}
         </div>
       )}
+
+      {canRespond && (
+        <div className="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={() => onAccept(proposal)}
+          >
+            Accept and hire
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline-danger btn-sm"
+            onClick={() => onReject(proposal)}
+          >
+            Decline
+          </button>
+        </div>
+      )}
     </article>
   );
 }
@@ -149,10 +169,17 @@ export default function ProposalCard({
   perspective,
   budgetType,
   onWithdraw,
+  onAccept,
+  onReject,
 }) {
   return perspective === "freelancer" ? (
     <FreelancerProposal proposal={proposal} onWithdraw={onWithdraw} />
   ) : (
-    <ClientProposal proposal={proposal} budgetType={budgetType} />
+    <ClientProposal
+      proposal={proposal}
+      budgetType={budgetType}
+      onAccept={onAccept}
+      onReject={onReject}
+    />
   );
 }

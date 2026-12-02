@@ -13,11 +13,16 @@ import LoginPage from "./pages/public/LoginPage.jsx";
 import RegisterPage from "./pages/public/RegisterPage.jsx";
 import ComingSoon from "./pages/public/ComingSoon.jsx";
 import NotFoundPage from "./pages/public/NotFoundPage.jsx";
+import ContractDetailsPage from "./pages/ContractDetailsPage.jsx";
 import ClientDashboardPage from "./pages/client/ClientDashboardPage.jsx";
 import MyProjectsPage from "./pages/client/MyProjectsPage.jsx";
 import ReceivedProposalsPage from "./pages/client/ReceivedProposalsPage.jsx";
+import HiredFreelancersPage from "./pages/client/HiredFreelancersPage.jsx";
+import CompletedProjectsPage from "./pages/client/CompletedProjectsPage.jsx";
 import FreelancerDashboardPage from "./pages/freelancer/FreelancerDashboardPage.jsx";
 import MyProposalsPage from "./pages/freelancer/MyProposalsPage.jsx";
+import ActiveProjectsPage from "./pages/freelancer/ActiveProjectsPage.jsx";
+import FreelancerCompletedPage from "./pages/freelancer/FreelancerCompletedPage.jsx";
 
 export default function App() {
   return (
@@ -47,6 +52,11 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
           </Route>
 
+          {/* Any logged-in user.*/}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/contracts/:id" element={<ContractDetailsPage />} />
+          </Route>
+
           {/* Only for logged-in clients */}
           <Route element={<ProtectedRoute roles={["client"]} />}>
             <Route path="/client/dashboard" element={<ClientDashboardPage />} />
@@ -54,6 +64,14 @@ export default function App() {
             <Route
               path="/client/projects/:projectId/proposals"
               element={<ReceivedProposalsPage />}
+            />
+            <Route
+              path="/client/contracts"
+              element={<HiredFreelancersPage />}
+            />
+            <Route
+              path="/client/completed"
+              element={<CompletedProjectsPage />}
             />
           </Route>
 
@@ -64,6 +82,14 @@ export default function App() {
               element={<FreelancerDashboardPage />}
             />
             <Route path="/freelancer/proposals" element={<MyProposalsPage />} />
+            <Route
+              path="/freelancer/contracts"
+              element={<ActiveProjectsPage />}
+            />
+            <Route
+              path="/freelancer/completed"
+              element={<FreelancerCompletedPage />}
+            />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />

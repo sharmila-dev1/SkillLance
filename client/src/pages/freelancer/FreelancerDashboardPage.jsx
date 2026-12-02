@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import useAuth from "../../hooks/useAuth.js";
+import { getWorkLinks } from "../../utils/roles.js";
 
 export default function FreelancerDashboardPage() {
   const { user } = useAuth();
@@ -13,9 +14,15 @@ export default function FreelancerDashboardPage() {
           dashboard arrives in Phase 9.
         </p>
         <div className="d-flex flex-wrap gap-2">
-          <Link to="/freelancer/proposals" className="btn btn-primary">
-            My proposals
-          </Link>
+          {getWorkLinks("freelancer").map((link, index) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className={`btn ${index === 0 ? "btn-primary" : "btn-outline-primary"}`}
+            >
+              {link.label}
+            </Link>
+          ))}
           <Link to="/projects" className="btn btn-outline-primary">
             Browse projects
           </Link>

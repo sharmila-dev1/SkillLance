@@ -1,6 +1,9 @@
-import { Link, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
 import { FiArrowLeft } from "react-icons/fi";
 import AsyncContent from "../../components/common/AsyncContent.jsx";
+import ConfirmModal from "../../components/common/ConfirmModal.jsx";
 import EmptyState from "../../components/common/EmptyState.jsx";
 import Pagination from "../../components/common/Pagination.jsx";
 import StatusBadge from "../../components/common/StatusBadge.jsx";
@@ -8,23 +11,31 @@ import StatusFilter from "../../components/common/StatusFilter.jsx";
 import ProposalCard from "../../components/proposals/ProposalCard.jsx";
 import useFetch from "../../hooks/useFetch.js";
 import useListParams from "../../hooks/useListParams.js";
+import { getErrorMessage } from "../../services/api.js";
 import { getProjectById } from "../../services/projectService.js";
-import { getProjectProposals } from "../../services/proposalService.js";
+import {
+  getProjectProposals,
+  updateProposalStatus,
+} from "../../services/proposalService.js";
 import {
   PROPOSAL_STATUS_LABELS,
   PROPOSAL_STATUS_OPTIONS,
 } from "../../utils/constants.js";
-import { formatBudget } from "../../utils/format.js";
+import { formatBudget, formatProposalBudget } from "../../utils/format.js";
 
 const PAGE_SIZE = 10;
 
 export default function ReceivedProposalsPage() {
   const { projectId } = useParams();
+  const navigate = useNavigate();
   const { status, page, setStatus, setPage } = useListParams(
     PROPOSAL_STATUS_OPTIONS,
   );
 
-  const { data: projectData } = useFetch(getProjectById, projectId);
+  const { data: projectData, refetch: refetchProject } = useFetch(
+    getProjectById,
+    projectId,
+  );
   const project = projectData?.data?.project;
 
   const { data, loading, error, refetch } = useFetch(getProjectProposals, {
@@ -35,6 +46,37 @@ export default function ReceivedProposalsPage() {
   });
   const proposals = data?.data ?? [];
   const pagination = data?.pagination;
+
+  const [action, setAction] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  const canRespond = project?.status === "open";
+
+  const handleConfirm = async () => {
+    setBusy(true);
+    try {
+      const response = await updateProposalStatus(
+        action.proposal._id,
+        action.status,
+      );
+
+      if (action.status === "accepted") {
+        toast.success("Freelancer hired. Your contract is ready.");
+        navigate(`/contracts/${response.data.contract._id}`);
+        return;
+      }
+      toast.success("Proposal declined");
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    }
+    setBusy(false);
+    setAction(null);
+    refetch();
+    refetchProject();
+  };
+
+  const isAccept = action?.status === "accepted";
+  const freelancerName = action?.proposal.freelancer?.name ?? "this freelancer";
 
   const emptyContent = status ? (
     <EmptyState
@@ -69,10 +111,19 @@ export default function ReceivedProposalsPage() {
           </p>
         )}
 
-        <div className="alert alert-info" role="note">
-          Accepting or declining proposals is built in Phase 7. For now you can
-          review them.
-        </div>
+        {canRespond && (
+          <div className="alert alert-info" role="note">
+            Accepting a proposal hires that freelancer, declines every other
+            pending proposal and closes the project to new proposals.
+          </div>
+        )}
+        {project && !canRespond && (
+          <div className="alert alert-secondary" role="note">
+            This project is {project.status.replace("_", " ")}, so proposals can
+            no longer be accepted or declined.{" "}
+            <Link to="/client/contracts">View hired freelancers</Link>
+          </div>
+        )}
 
         <StatusFilter
           label="Filter proposals by status"
@@ -95,6 +146,18 @@ export default function ReceivedProposalsPage() {
                 proposal={proposal}
                 perspective="client"
                 budgetType={project?.budgetType}
+                onAccept={
+                  canRespond
+                    ? (item) =>
+                        setAction({ proposal: item, status: "accepted" })
+                    : undefined
+                }
+                onReject={
+                  canRespond
+                    ? (item) =>
+                        setAction({ proposal: item, status: "rejected" })
+                    : undefined
+                }
               />
             ))}
           </div>
@@ -104,6 +167,27 @@ export default function ReceivedProposalsPage() {
             onPageChange={setPage}
           />
         </AsyncContent>
+
+        <ConfirmModal
+          open={Boolean(action)}
+          title={
+            isAccept ? `Hire ${freelancerName}?` : "Decline this proposal?"
+          }
+          message={
+            isAccept
+              ? `You'll hire ${freelancerName} for ${formatProposalBudget(
+                  action?.proposal.proposedBudget,
+                  project?.budgetType,
+                )}. This creates a contract, declines every other pending proposal and closes the project to new proposals. This can't be undone.`
+              : "The freelancer will see this proposal as declined and can't apply to this project again."
+          }
+          confirmLabel={isAccept ? "Accept and hire" : "Decline"}
+          cancelLabel="Go back"
+          danger={!isAccept}
+          busy={busy}
+          onConfirm={handleConfirm}
+          onCancel={() => setAction(null)}
+        />
       </div>
     </section>
   );
