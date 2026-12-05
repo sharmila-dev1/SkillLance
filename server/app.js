@@ -11,6 +11,7 @@ import statsRoutes from "./routes/statsRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import proposalRoutes from "./routes/proposalRoutes.js";
 import contractRoutes from "./routes/contractRoutes.js";
+import reviewRoutes from "./routes/reviewRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 const app = express();
@@ -34,6 +35,7 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/proposals", proposalRoutes);
 app.use("/api/contracts", contractRoutes);
+app.use("/api/reviews", reviewRoutes);
 app.use("/api/stats", statsRoutes);
 
 app.use(notFound);

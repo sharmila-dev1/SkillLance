@@ -3,6 +3,7 @@ import AppError from "../utils/AppError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { buildPagination, getPageParams } from "../utils/pagination.js";
 import { changeContractStatus, getParty } from "../services/contractService.js";
+import Review from "../models/Review.js";
 
 const CLIENT_FIELDS = "name profileImage location createdAt";
 const FREELANCER_FIELDS =
@@ -48,6 +49,8 @@ export const getContract = asyncHandler(async (req, res) => {
     throw new AppError("You are not part of this contract", 403);
   }
 
+  const review = await Review.findOne({ project: contract.project });
+
   await contract.populate([
     { path: "project", select: PROJECT_DETAIL_FIELDS },
     { path: "client", select: CLIENT_FIELDS },
@@ -58,7 +61,7 @@ export const getContract = asyncHandler(async (req, res) => {
     },
   ]);
 
-  res.json({ success: true, data: { contract } });
+  res.json({ success: true, data: { contract, review } });
 });
 
 // PATCH /api/contracts/:id/status
