@@ -12,6 +12,7 @@ import userRoutes from "./routes/userRoutes.js";
 import proposalRoutes from "./routes/proposalRoutes.js";
 import contractRoutes from "./routes/contractRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 const app = express();
@@ -20,7 +21,7 @@ if (env.isProduction) app.set("trust proxy", 1);
 
 app.use(helmet()); // secure HTTP headers
 app.use(cors({ origin: env.clientUrls, credentials: true }));
-app.use(express.json({ limit: "10kb" })); // reject huge payloads
+app.use(express.json({ limit: "50kb" })); // reject huge payloads
 app.use(cookieParser());
 app.use(mongoSanitize());
 
@@ -36,6 +37,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/proposals", proposalRoutes);
 app.use("/api/contracts", contractRoutes);
 app.use("/api/reviews", reviewRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/stats", statsRoutes);
 
 app.use(notFound);

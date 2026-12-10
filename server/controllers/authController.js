@@ -7,8 +7,7 @@ import {
   setAuthCookie,
   clearAuthCookie,
 } from "../utils/authCookie.js";
-
-const SALT_ROUNDS = 12;
+import { SALT_ROUNDS } from "../utils/constants.js";
 
 // POST /api/auth/register
 export const register = asyncHandler(async (req, res) => {

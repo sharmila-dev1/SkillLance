@@ -1,4 +1,3 @@
-// Must match client/src/utils/constants.js exactly (same spelling).
 export const CATEGORIES = [
   "Web Development",
   "UI/UX Design",
@@ -10,8 +9,25 @@ export const CATEGORIES = [
 
 export const BUDGET_TYPES = ["fixed", "hourly"];
 
-export const PROJECT_STATUSES = ["open", "in_progress", "completed", "cancelled"];
+export const PROJECT_STATUSES = [
+  "open",
+  "in_progress",
+  "completed",
+  "cancelled",
+];
 
-export const PROPOSAL_STATUSES = ["pending", "accepted", "rejected", "withdrawn"];
+export const PROPOSAL_STATUSES = [
+  "pending",
+  "accepted",
+  "rejected",
+  "withdrawn",
+];
 
-export const CONTRACT_STATUSES = ["active", "delivered", "completed", "cancelled"];
+export const CONTRACT_STATUSES = [
+  "active",
+  "delivered",
+  "completed",
+  "cancelled",
+];
+
+export const SALT_ROUNDS = 12;
