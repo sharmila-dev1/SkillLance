@@ -23,6 +23,8 @@ import FreelancerDashboardPage from "./pages/freelancer/FreelancerDashboardPage.
 import MyProposalsPage from "./pages/freelancer/MyProposalsPage.jsx";
 import ActiveProjectsPage from "./pages/freelancer/ActiveProjectsPage.jsx";
 import FreelancerCompletedPage from "./pages/freelancer/FreelancerCompletedPage.jsx";
+import ClientReviewsPage from "./pages/client/ClientReviewsPage.jsx";
+import FreelancerReviewsPage from "./pages/freelancer/FreelancerReviewsPage.jsx";
 
 export default function App() {
   return (
@@ -73,6 +75,7 @@ export default function App() {
               path="/client/completed"
               element={<CompletedProjectsPage />}
             />
+            <Route path="/client/reviews" element={<ClientReviewsPage />} />
           </Route>
 
           {/* Only for logged-in freelancers */}
@@ -89,6 +92,10 @@ export default function App() {
             <Route
               path="/freelancer/completed"
               element={<FreelancerCompletedPage />}
+            />
+            <Route
+              path="/freelancer/reviews"
+              element={<FreelancerReviewsPage />}
             />
           </Route>
 

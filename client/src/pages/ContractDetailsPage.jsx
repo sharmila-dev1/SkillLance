@@ -6,6 +6,8 @@ import AsyncContent from "../components/common/AsyncContent.jsx";
 import ConfirmModal from "../components/common/ConfirmModal.jsx";
 import EmptyState from "../components/common/EmptyState.jsx";
 import ExpandableText from "../components/common/ExpandableText.jsx";
+import ReviewCard from "../components/reviews/ReviewCard.jsx";
+import ReviewForm from "../components/reviews/ReviewForm.jsx";
 import StatusBadge from "../components/common/StatusBadge.jsx";
 import ContractTimeline from "../components/contracts/ContractTimeline.jsx";
 import useAuth from "../hooks/useAuth.js";
@@ -104,6 +106,7 @@ export default function ContractDetailsPage() {
   const contract = data?.data?.contract;
   const project = contract?.project;
   const proposal = contract?.acceptedProposal;
+  const review = data?.data?.review;
 
   const party =
     contract?.client?._id === user._id
@@ -218,6 +221,36 @@ export default function ContractDetailsPage() {
                     <ExpandableText text={proposal.coverLetter} />
                   </section>
                 )}
+
+                {contract.status === "completed" && (
+                  <section
+                    id="review"
+                    className="fh-card p-4 p-md-5 mt-4"
+                    aria-labelledby="review-heading"
+                  >
+                    <h2 className="h5" id="review-heading">
+                      {review ? "Client review" : "Review"}
+                    </h2>
+
+                    {review ? (
+                      <ReviewCard review={review} />
+                    ) : party === "client" ? (
+                      <>
+                        <p className="text-muted">
+                          How was your experience working with{" "} {contract.freelancer?.name ?? "this freelancer"}? Your review is public and can't be edited later.
+                        </p>
+                        <ReviewForm
+                          contractId={contract._id}
+                          onSubmitted={refetch}
+                        />
+                      </>
+                    ) : (
+                      <p className="text-muted mb-0">
+                        The client hasn't left a review yet.
+                      </p>
+                    )}
+                  </section>
+                )}
               </div>
 
               <aside className="col-lg-4">
@@ -275,12 +308,8 @@ export default function ContractDetailsPage() {
 
                   {actions.length > 0 && contract.status === "delivered" && (
                     <p className="small text-muted mt-3 mb-0">
-                      Approving completes the project. Requesting a revision sends it back to the freelancer.
-                    </p>
-                  )}
-                  {party === "client" && contract.status === "completed" && (
-                    <p className="small text-muted mt-3 mb-0">
-                      Leaving a review for the freelancer is built in Phase 8.
+                      Approving completes the project. Requesting a revision
+                      sends it back to the freelancer.
                     </p>
                   )}
                 </div>

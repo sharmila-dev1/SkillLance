@@ -709,3 +709,74 @@ fieldset {
 .fh-timeline li[data-state="upcoming"] {
   color: var(--fh-muted);
 }
+
+/* Reviews and star ratings */
+.fh-stars {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+
+.fh-star-empty {
+  color: #cbd5e1;
+}
+
+.fh-star-option {
+  display: inline-flex;
+  padding: 0.15rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.fh-star-option:hover svg {
+  transform: scale(1.12);
+}
+
+.fh-star-option svg {
+  transition: transform 0.12s ease;
+}
+
+.fh-star-option:has(input:focus-visible) {
+  outline: 3px solid rgba(47, 91, 234, 0.45);
+  outline-offset: 2px;
+}
+
+/* A list of reviews separated by thin lines */
+.fh-review-list .fh-review {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--fh-border);
+}
+
+.fh-review-list .fh-review:first-child {
+  padding-top: 0;
+}
+
+.fh-review-list .fh-review:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fh-star-option svg {
+    transition: none;
+  }
+  .fh-star-option:hover svg {
+    transform: none;
+  }
+}
+
+/* Mobile: show the user dropdown inline and let the menu scroll */
+@media (max-width: 991.98px) {
+  .fh-nav-menu {
+    max-height: calc(100vh - 68px);
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+  }
+
+  .fh-user-dropdown {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0.5rem;
+    box-shadow: none;
+  }
+}

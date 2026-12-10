@@ -3,6 +3,7 @@ import { FaStar } from "react-icons/fa";
 import { FiArrowLeft, FiExternalLink, FiMapPin } from "react-icons/fi";
 import AsyncContent from "../../components/common/AsyncContent.jsx";
 import EmptyState from "../../components/common/EmptyState.jsx";
+import ReviewsList from "../../components/reviews/ReviewsList.jsx";
 import useFetch from "../../hooks/useFetch.js";
 import { getFreelancerById } from "../../services/userService.js";
 import { EXPERIENCE_LABELS } from "../../utils/constants.js";
@@ -127,6 +128,19 @@ export default function FreelancerProfilePage() {
                     </p>
                   )}
                 </section>
+                <section
+                  id="reviews"
+                  className="fh-card p-4 p-md-5 mt-4 fh-scroll-target"
+                  aria-labelledby="reviews-heading"
+                >
+                  <h2 className="h5 mb-4" id="reviews-heading">
+                    Client reviews
+                  </h2>
+                  <ReviewsList
+                    key={freelancer._id}
+                    freelancerId={freelancer._id}
+                  />
+                </section>
               </div>
 
               <aside className="col-lg-4">
@@ -169,10 +183,9 @@ export default function FreelancerProfilePage() {
                   ) : (
                     <p className="text-muted mb-2">No reviews yet.</p>
                   )}
-                  <p className="small text-muted mb-0">
-                    Written client reviews will appear here once the reviews
-                    feature is built (Phase 8).
-                  </p>
+                  <a href="#reviews" className="small">
+                    Read client reviews
+                  </a>
                 </div>
               </aside>
             </div>

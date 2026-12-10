@@ -7,9 +7,11 @@ export const getWorkLinks = (role) =>
         { to: "/client/projects", label: "My projects" },
         { to: "/client/contracts", label: "Hired freelancers" },
         { to: "/client/completed", label: "Completed projects" },
+        { to: "/client/reviews", label: "Reviews and ratings" },
       ]
     : [
         { to: "/freelancer/proposals", label: "My proposals" },
         { to: "/freelancer/contracts", label: "Active projects" },
         { to: "/freelancer/completed", label: "Completed projects" },
+        { to: "/freelancer/reviews", label: "Reviews and ratings" },
       ];
