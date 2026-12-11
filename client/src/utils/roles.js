@@ -15,3 +15,15 @@ export const getWorkLinks = (role) =>
         { to: "/freelancer/completed", label: "Completed projects" },
         { to: "/freelancer/reviews", label: "Reviews and ratings" },
       ];
+
+export const getAccountLinks = (role) =>
+  role === "client"
+    ? [
+        { to: "/client/profile", label: "Edit profile" },
+        { to: "/account/settings", label: "Account settings" },
+      ]
+    : [
+        { to: "/freelancer/profile", label: "Edit profile" },
+        { to: "/freelancer/portfolio", label: "My portfolio" },
+        { to: "/account/settings", label: "Account settings" },
+      ];

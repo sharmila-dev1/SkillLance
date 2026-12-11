@@ -18,3 +18,13 @@ export const getFreelancerById = async (id) => {
   );
   return response.data;
 };
+
+export const updateMyProfile = async (payload) => {
+  const response = await api.put("/users/me", payload);
+  return response.data;
+};
+
+export const changePassword = async (payload) => {
+  const response = await api.put("/users/me/password", payload);
+  return response.data;
+};

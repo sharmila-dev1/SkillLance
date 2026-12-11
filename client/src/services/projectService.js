@@ -21,3 +21,21 @@ export const getMyProjects = async (params) => {
   const response = await api.get("/projects/client/my-projects", { params });
   return response.data;
 };
+
+export const createProject = async (payload) => {
+  const response = await api.post("/projects", payload);
+  return response.data;
+};
+
+export const updateProject = async (id, payload) => {
+  const response = await api.put(
+    `/projects/${encodeURIComponent(id)}`,
+    payload,
+  );
+  return response.data;
+};
+
+export const deleteProject = async (id) => {
+  const response = await api.delete(`/projects/${encodeURIComponent(id)}`);
+  return response.data;
+};

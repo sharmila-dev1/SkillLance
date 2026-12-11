@@ -780,3 +780,62 @@ fieldset {
     box-shadow: none;
   }
 }
+
+/* Dashboards, charts, skills input, user menu additions*/
+.fh-chart {
+  position: relative;
+  height: 260px;
+}
+
+.fh-activity {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fh-activity li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--fh-border);
+}
+
+.fh-activity li:first-child {
+  padding-top: 0;
+}
+
+.fh-activity li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Skill chips with a remove button */
+.fh-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fh-skill-chip button {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.fh-skill-chip button:hover {
+  color: #dc3545;
+}
+
+/* The user menu is longer now, so let it scroll on short screens */
+.fh-user-dropdown {
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+.fh-user-dropdown-divider {
+  height: 1px;
+  margin: 0.4rem 0;
+  background: var(--fh-border);
+}
