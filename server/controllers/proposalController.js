@@ -125,7 +125,7 @@ export const getProjectProposals = asyncHandler(async (req, res) => {
   });
 });
 
-// PUT /api/proposals/:id  (owner only, pending proposals on open projects)
+// PUT /api/proposals/:id 
 export const updateProposal = asyncHandler(async (req, res) => {
   const proposal = await findOwnProposal(req);
 
@@ -157,7 +157,7 @@ export const updateProposal = asyncHandler(async (req, res) => {
   });
 });
 
-// PATCH /api/proposals/:id/withdraw  (owner only, pending proposals)
+// PATCH /api/proposals/:id/withdraw 
 export const withdrawProposal = asyncHandler(async (req, res) => {
   const proposal = await findOwnProposal(req);
 
@@ -181,7 +181,7 @@ export const withdrawProposal = asyncHandler(async (req, res) => {
   });
 });
 
-// PATCH /api/proposals/:id/status  (clients only; ownership checked in the service)
+// PATCH /api/proposals/:id/status
 export const updateProposalStatus = asyncHandler(async (req, res) => {
   const { status } = req.body;
 

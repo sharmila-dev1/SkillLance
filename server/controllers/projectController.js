@@ -30,9 +30,9 @@ const SORT_OPTIONS = {
 const sanitizeProjectData = (body) => {
   const data = pick(body, WRITABLE_FIELDS);
   if (data.requiredSkills) {
-    data.requiredSkills = [...new Set(data.requiredSkills)]; // remove duplicates
+    data.requiredSkills = [...new Set(data.requiredSkills)]; 
   }
-  if ("deadline" in data && !data.deadline) data.deadline = null; // clear it
+  if ("deadline" in data && !data.deadline) data.deadline = null;
   return data;
 };
 
@@ -110,7 +110,7 @@ export const getMyProjects = asyncHandler(async (req, res) => {
   });
 });
 
-// PUT /api/projects/:id  (owner only, open projects only)
+// PUT /api/projects/:id 
 export const updateProject = asyncHandler(async (req, res) => {
   const project = await findOwnedProject(req);
 
@@ -133,7 +133,7 @@ export const updateProject = asyncHandler(async (req, res) => {
   });
 });
 
-// DELETE /api/projects/:id  (owner only, open projects only)
+// DELETE /api/projects/:id  
 export const deleteProject = asyncHandler(async (req, res) => {
   const project = await findOwnedProject(req);
 

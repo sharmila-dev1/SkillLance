@@ -5,7 +5,7 @@ import { env } from "../config/env.js";
 import connectDB from "../config/db.js";
 import { User, Project, Proposal, Contract, Review } from "../models/index.js";
 
-const SEED_EMAIL_PATTERN = /@seed\.freelancehub\.example$/;
+const SEED_EMAIL_PATTERN = /@seed\.SkillLance\.example$/;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const daysAgo = (days) => new Date(Date.now() - days * DAY_MS);
 const daysFromNow = (days) => new Date(Date.now() + days * DAY_MS);
