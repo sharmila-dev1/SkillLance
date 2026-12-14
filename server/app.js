@@ -14,6 +14,8 @@ import contractRoutes from "./routes/contractRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
+import originCheck from "./middleware/originCheck.js";
+import { apiLimiter } from "./middleware/rateLimiters.js";
 
 const app = express();
 
@@ -21,11 +23,13 @@ if (env.isProduction) app.set("trust proxy", 1);
 
 app.use(helmet()); // secure HTTP headers
 app.use(cors({ origin: env.clientUrls, credentials: true }));
-app.use(express.json({ limit: "50kb" })); // reject huge payloads
+app.use(originCheck);
+app.use(express.json({ limit: "50kb" }));
 app.use(cookieParser());
 app.use(mongoSanitize());
 
 if (env.nodeEnv === "development") app.use(morgan("dev"));
+app.use("/api", apiLimiter);
 
 app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "FreelanceHub API is running" });

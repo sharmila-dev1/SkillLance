@@ -30,4 +30,4 @@ export const CONTRACT_STATUSES = [
   "cancelled",
 ];
 
-export const SALT_ROUNDS = 12;
+export const SALT_ROUNDS = process.env.NODE_ENV === "test" ? 4 : 12;

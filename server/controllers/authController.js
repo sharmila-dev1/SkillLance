@@ -9,6 +9,8 @@ import {
 } from "../utils/authCookie.js";
 import { SALT_ROUNDS } from "../utils/constants.js";
 
+const DUMMY_HASH = bcrypt.hashSync("timing-equalizer", SALT_ROUNDS);
+
 // POST /api/auth/register
 export const register = asyncHandler(async (req, res) => {
   const { name, email, password, role } = req.body;
@@ -35,8 +37,9 @@ export const login = asyncHandler(async (req, res) => {
 
   const user = await User.findOne({ email }).select("+passwordHash");
   const passwordMatches =
-    user && (await bcrypt.compare(password, user.passwordHash));
-
+    (await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH)) &&
+    Boolean(user);
+    
   if (!passwordMatches) {
     throw new AppError("Invalid email or password", 401);
   }

@@ -11,7 +11,8 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "seed": "node scripts/seed.js",
-    "seed:clear": "node scripts/seed.js --clear"
+    "seed:clear": "node scripts/seed.js --clear",
+    "test:watch": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --watch"
   },
   "keywords": [],
   "author": "",
