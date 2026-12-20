@@ -839,3 +839,36 @@ fieldset {
   margin: 0.4rem 0;
   background: var(--fh-border);
 }
+
+/* Accessibility and responsive polish */
+
+.fh-skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--fh-primary);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fh-skip-link:focus {
+  top: 1rem;
+  color: #fff;
+}
+
+main:focus {
+  outline: none;
+}
+
+.fh-chip-muted {
+  color: #475569;
+}
+
+.fh-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

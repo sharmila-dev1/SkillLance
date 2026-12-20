@@ -11,7 +11,9 @@ import FreelancersPage from "./pages/public/FreelancersPage.jsx";
 import FreelancerProfilePage from "./pages/public/FreelancerProfilePage.jsx";
 import LoginPage from "./pages/public/LoginPage.jsx";
 import RegisterPage from "./pages/public/RegisterPage.jsx";
-import ComingSoon from "./pages/public/ComingSoon.jsx";
+import DocumentTitle from "./components/common/DocumentTitle.jsx";
+import AboutPage from "./pages/public/AboutPage.jsx";
+import ContactPage from "./pages/public/ContactPage.jsx";
 import NotFoundPage from "./pages/public/NotFoundPage.jsx";
 import ContractDetailsPage from "./pages/ContractDetailsPage.jsx";
 import EditProfilePage from "./pages/EditProfilePage.jsx";
@@ -35,6 +37,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <DocumentTitle />
       <Toaster position="top-right" />
 
       <Routes>
@@ -44,14 +47,8 @@ export default function App() {
           <Route path="/projects/:id" element={<ProjectDetailsPage />} />
           <Route path="/freelancers" element={<FreelancersPage />} />
           <Route path="/freelancers/:id" element={<FreelancerProfilePage />} />
-          <Route
-            path="/about"
-            element={<ComingSoon title="About SkillLance" phase="Phase 10" />}
-          />
-          <Route
-            path="/contact"
-            element={<ComingSoon title="Contact Us" phase="Phase 10" />}
-          />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
 
           {/* Only for logged-out visitors */}
           <Route element={<GuestRoute />}>
@@ -68,14 +65,26 @@ export default function App() {
           <Route element={<ProtectedRoute roles={["client"]} />}>
             <Route path="/client/dashboard" element={<ClientDashboardPage />} />
             <Route path="/client/projects" element={<MyProjectsPage />} />
-            <Route path="/client/projects/new" element={<CreateProjectPage />} />
-            <Route path="/client/projects/:id/edit" element={<EditProjectPage />} />
+            <Route
+              path="/client/projects/new"
+              element={<CreateProjectPage />}
+            />
+            <Route
+              path="/client/projects/:id/edit"
+              element={<EditProjectPage />}
+            />
             <Route
               path="/client/projects/:projectId/proposals"
               element={<ReceivedProposalsPage />}
             />
-            <Route path="/client/contracts" element={<HiredFreelancersPage />} />
-            <Route path="/client/completed" element={<CompletedProjectsPage />} />
+            <Route
+              path="/client/contracts"
+              element={<HiredFreelancersPage />}
+            />
+            <Route
+              path="/client/completed"
+              element={<CompletedProjectsPage />}
+            />
             <Route path="/client/reviews" element={<ClientReviewsPage />} />
             <Route path="/client/profile" element={<EditProfilePage />} />
           </Route>
@@ -87,9 +96,18 @@ export default function App() {
               element={<FreelancerDashboardPage />}
             />
             <Route path="/freelancer/proposals" element={<MyProposalsPage />} />
-            <Route path="/freelancer/contracts" element={<ActiveProjectsPage />} />
-            <Route path="/freelancer/completed" element={<FreelancerCompletedPage />} />
-            <Route path="/freelancer/reviews" element={<FreelancerReviewsPage />} />
+            <Route
+              path="/freelancer/contracts"
+              element={<ActiveProjectsPage />}
+            />
+            <Route
+              path="/freelancer/completed"
+              element={<FreelancerCompletedPage />}
+            />
+            <Route
+              path="/freelancer/reviews"
+              element={<FreelancerReviewsPage />}
+            />
             <Route path="/freelancer/profile" element={<EditProfilePage />} />
             <Route path="/freelancer/portfolio" element={<PortfolioPage />} />
           </Route>

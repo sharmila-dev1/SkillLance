@@ -67,3 +67,4 @@ export const CONTRACT_STATUS_LABELS = {
 };
 
 export const CONTRACT_STATUS_OPTIONS = toOptions(CONTRACT_STATUS_LABELS);
+export const CONTACT_EMAIL = "hello@skilllance.example";

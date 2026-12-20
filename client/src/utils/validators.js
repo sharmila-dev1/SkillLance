@@ -209,3 +209,26 @@ export function validatePasswordChange({
       confirmPassword !== newPassword ? "Passwords do not match" : undefined,
   });
 }
+
+// Contact form
+
+export function validateContact({ name, email, subject, message }) {
+  const trimmedName = name.trim();
+  const text = message.trim();
+
+  return withoutEmpty({
+    name:
+      trimmedName.length < 2 || trimmedName.length > 60
+        ? "Name must be between 2 and 60 characters"
+        : undefined,
+    email: validateEmail(email),
+    subject:
+      subject.trim().length > 100
+        ? "Subject must be at most 100 characters"
+        : undefined,
+    message:
+      text.length < 20 || text.length > 1500
+        ? "Message must be between 20 and 1500 characters"
+        : undefined,
+  });
+}

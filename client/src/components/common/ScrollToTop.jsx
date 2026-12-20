@@ -1,12 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
-// React Router doesn't reset scroll position on navigation. This does.
 export default function ScrollToTop() {
   const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname;
+      document.getElementById("main-content")?.focus({ preventScroll: true });
+    }
   }, [pathname]);
 
   return null;
