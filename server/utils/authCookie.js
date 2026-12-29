@@ -4,8 +4,9 @@ import { env } from "../config/env.js";
 export const AUTH_COOKIE = "token";
 
 const cookieOptions = {
-  httpOnly: true, 
-  secure: env.isProduction, 
+  httpOnly: true,
+  secure: env.isProduction,
+  sameSite: "lax",
 };
 
 export const signToken = (userId) =>
