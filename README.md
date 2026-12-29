@@ -314,8 +314,6 @@ The frontend deploys to Vercel and the backend to Render, with MongoDB Atlas as 
 
 ## Screenshots
 
-|                                                     |                                                       |
-| --------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------- |
 | ![Homepage](screenshots/home.png)                   | ![Browse projects](screenshots/projects.png)          |
 | ![Project details](screenshots/project-details.png) | ![Client dashboard](screenshots/client-dashboard.png) | ![Freelancer dashboard](screenshots/freelancer-dashboard.png) |
 
