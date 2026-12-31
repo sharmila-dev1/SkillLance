@@ -1,5 +1,5 @@
 import { env } from "../config/env.js";
-import AppError from "../utils/AppError.js";
+import AppError from "../utils/appError.js";
 
 export const notFound = (req, res, next) => {
   next(new AppError(`Route not found: ${req.method} ${req.originalUrl}`, 404));

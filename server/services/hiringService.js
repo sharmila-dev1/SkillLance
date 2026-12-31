@@ -1,7 +1,7 @@
 import Contract from "../models/Contract.js";
 import Project from "../models/Project.js";
 import Proposal from "../models/Proposal.js";
-import AppError from "../utils/AppError.js";
+import AppError from "../utils/appError.js";
 import runInTransaction from "../utils/runInTransaction.js";
 
 export async function acceptProposal(proposalId, user) {

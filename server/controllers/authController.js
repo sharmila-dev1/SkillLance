@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import User from "../models/User.js";
-import AppError from "../utils/AppError.js";
+import AppError from "../utils/appError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import {
   signToken,

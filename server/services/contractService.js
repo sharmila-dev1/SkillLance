@@ -1,6 +1,6 @@
 import Contract from "../models/Contract.js";
 import Project from "../models/Project.js";
-import AppError from "../utils/AppError.js";
+import AppError from "../utils/appError.js";
 import runInTransaction from "../utils/runInTransaction.js";
 
 const TRANSITIONS = {

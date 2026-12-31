@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
 import User from "../models/User.js";
-import AppError from "../utils/AppError.js";
+import AppError from "../utils/appError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { AUTH_COOKIE } from "../utils/authCookie.js";
 

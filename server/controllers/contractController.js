@@ -1,5 +1,5 @@
 import Contract from "../models/Contract.js";
-import AppError from "../utils/AppError.js";
+import AppError from "../utils/appError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { buildPagination, getPageParams } from "../utils/pagination.js";
 import { changeContractStatus, getParty } from "../services/contractService.js";

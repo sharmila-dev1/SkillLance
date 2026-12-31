@@ -1,7 +1,7 @@
 import Contract from "../models/Contract.js";
 import Review from "../models/Review.js";
 import User from "../models/User.js";
-import AppError from "../utils/AppError.js";
+import AppError from "../utils/appError.js";
 import runInTransaction from "../utils/runInTransaction.js";
 
 const roundToTwo = (number) => Math.round(number * 100) / 100;

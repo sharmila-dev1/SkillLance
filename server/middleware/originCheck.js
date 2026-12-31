@@ -1,5 +1,5 @@
 import { env } from "../config/env.js";
-import AppError from "../utils/AppError.js";
+import AppError from "../utils/appError.js";
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 

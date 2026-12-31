@@ -1,6 +1,6 @@
 import Project from "../models/Project.js";
 import Proposal from "../models/Proposal.js";
-import AppError from "../utils/AppError.js";
+import AppError from "../utils/appError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import pick from "../utils/pick.js";
 import { buildPagination, getPageParams } from "../utils/pagination.js";
