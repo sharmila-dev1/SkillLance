@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import Logo from "../common/Logo.jsx";
-import UserMenu from "./userMenu.jsx";
+import UserMenu from "./UserMenu.jsx";
 import useAuth from "../../hooks/useAuth.js";
 
 const NAV_LINKS = [
