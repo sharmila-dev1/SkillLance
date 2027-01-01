@@ -4,7 +4,7 @@ A full-stack freelancer marketplace built with the MERN stack. Clients post proj
 
 > **Portfolio project.** No real payments are processed, no email is sent, and demo data is clearly labelled. See [Known limitations](#known-limitations).
 
-**Live demo:** _added after deployment_
+**Live demo:** https://skill-lance-six.vercel.app/
 
 ## Table of contents
 
@@ -310,11 +310,22 @@ The full manual checklist (UI workflows, responsive layout and Postman checks) i
 
 ## Deployment
 
-The frontend deploys to Vercel and the backend to Render, with MongoDB Atlas as the database. Step-by-step instructions are added after the first deployment.
+Frontend on Vercel, backend on Render, database on MongoDB Atlas.
+
+**Why the frontend proxies the API:** the browser would otherwise treat the login cookie as a third-party cookie, which Safari and many Chrome settings block. `client/vercel.json` forwards `/api/*` to the backend, so the browser
+only talks to one domain and the HTTP-only cookie stays first-party.
+
+1. **Atlas:** use a separate database (`freelancehub_prod`) and allow network access from `0.0.0.0/0` (Render's free tier has no fixed IP). The password protects the database.
+2. **Backend (Render Web Service):** root directory `server`, build `npm install`, start `npm start`, health check `/api/health`. Environment variables: `NODE_VERSION=22`, `NODE_ENV=production`, `MONGODB_URI`, a new `JWT_SECRET`, and `CLIENT_URL` set to the exact Vercel URL.
+3. **Frontend (Vercel):** root directory `client`, framework Vite, environment variable `VITE_API_URL=/api`. Set the Render address in `client/vercel.json`.
+4. **After changing `VITE_API_URL`,** redeploy the frontend, because Vite reads it at build time.
+5. **Optional demo data:** run `npm run seed` locally with `MONGODB_URI`pointing at the production database.
+
+The free Render tier sleeps when idle, so the first request after a quiet period can take up to a minute.
 
 ## Screenshots
 
-| ![Homepage](screenshots/home.png)                   | ![Browse projects](screenshots/projects.png)          |
+| ![Homepage](screenshots/home.png) | ![Browse projects](screenshots/projects.png) |
 | ![Project details](screenshots/project-details.png) | ![Client dashboard](screenshots/client-dashboard.png) | ![Freelancer dashboard](screenshots/freelancer-dashboard.png) |
 
 ## Known limitations
